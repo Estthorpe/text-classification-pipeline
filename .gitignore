@@ -1,0 +1,145 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# text-classification-pipeline — .gitignore
+# ══════════════════════════════════════════════════════════════════════════════
+
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env/
+
+
+# ── Environment variables — NEVER commit credentials ─────────────────────────
+.env
+.env.local
+.env.production
+
+
+# ── Data — too large for git, use DVC for versioning ─────────────────────────
+data/
+data/raw/
+data/processed/
+
+
+# ── Trained models — too large for git, use MLflow artefacts ─────────────────
+models/
+*.pkl
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+
+
+# ── MLflow experiment tracking ────────────────────────────────────────────────
+mlruns/
+mlartifacts/
+
+
+# ── Streamlit cache ───────────────────────────────────────────────────────────
+.streamlit/
+
+
+# ── Generated docs — created at runtime by make evaluate ─────────────────────
+docs/confusion_matrix.png
+docs/evaluation_report.md
+docs/test_metrics.json
+docs/baseline_metrics.json
+
+
+# ── Temporary scripts added during debugging ──────────────────────────────────
+run_eval_only.py
+
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+logs/
+*.log
+
+
+# ── Testing & coverage ───────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.coveragerc
+
+
+# ── Type checking ─────────────────────────────────────────────────────────────
+.mypy_cache/
+.dmypy.json
+
+
+# ── Jupyter (if used for EDA only) ───────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+
+# ── OS generated files ────────────────────────────────────────────────────────
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+
+
+# ── IDE and editor files ──────────────────────────────────────────────────────
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+
+# Vim
+*.swp
+*.swo
+
+# Emacs
+*~
+\#*\#
+
+
+# ── HuggingFace cache ─────────────────────────────────────────────────────────
+# Transformer model downloads cache — can be gigabytes in size
+.cache/
+~/.cache/huggingface/
+
+
+# ── Nested duplicate repo — guard against accidental nesting ─────────────────
+text-classification-pipeline/
+
+
+# ── DVC (if added later for data versioning) ──────────────────────────────────
+# .dvc/cache is too large for git
+.dvc/cache/
+.dvc/tmp/
+# .dvc/ config files SHOULD be committed — only exclude cache
+!.dvc/config
+!.dvc/.gitignore
+
+.env.example

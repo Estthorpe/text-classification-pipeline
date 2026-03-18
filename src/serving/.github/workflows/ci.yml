@@ -1,0 +1,63 @@
+# .github/workflows/ci.yml
+# GitHub Actions CI pipeline.
+# Runs on every push and pull request to main.
+# If any step fails, the pipeline stops and the commit is marked as failed.
+
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+    # Trigger on pushes to main or develop branches.
+  pull_request:
+    branches: [main]
+    # Trigger on all pull requests targeting main.
+
+jobs:
+  quality-checks:
+    name: Lint, Type-Check, and Test
+    runs-on: ubuntu-latest
+    # ubuntu-latest: GitHub provides a free Ubuntu runner.
+    # This is a clean environment — no pre-installed dependencies.
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        # Checks out your repository so subsequent steps can access files.
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          # cache: "pip" caches installed packages between runs.
+          # Avoids re-downloading packages on every run — much faster.
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run linter (ruff)
+        run: ruff check src/ tests/
+        # Fails the pipeline if there are linting errors.
+        # This enforces code style as a hard requirement, not a suggestion.
+
+      - name: Run type checker (mypy)
+        run: mypy src/ --ignore-missing-imports
+        # Fails if there are type errors.
+
+      - name: Run tests
+        run: python -m pytest tests/ -v --tb=short -k "not test_evaluation_gate"
+        # -k "not test_evaluation_gate": skip the evaluation gate tests in CI.
+        # Why? Because evaluation gate tests require a trained model to be present.
+        # CI runs on a clean environment with no trained model.
+        # The evaluation gate is run as a separate step after training.
+        # In a full MLOps setup, you'd have a separate "training CI" pipeline.
+
+      - name: Upload test results
+        if: always()
+        # if: always(): upload results even if tests failed.
+        # This lets you see which tests failed in the GitHub Actions UI.
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: .pytest_cache/

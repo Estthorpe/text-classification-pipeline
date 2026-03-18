@@ -1,0 +1,37 @@
+data:
+  categories:
+    - "sci.med"
+    - "sci.space"
+    - "talk.politics.guns"
+    - "rec.sport.baseball"
+  raw_data_path: "data/raw/newsgroups.parquet"
+  processed_data_path: "data/processed/newsgroups_clean.parquet"
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+model:
+  pretrained_model_name: "distilbert-base-uncased"
+  max_length: 256
+  num_labels: 4
+
+training:
+  num_epochs: 3
+  batch_size: 8
+  learning_rate: 0.00002
+  warmup_steps: 100
+  weight_decay: 0.01
+  seed: 42
+
+evaluation:
+  min_macro_f1: 0.80
+  min_baseline_f1: 0.70
+
+mlflow:
+  experiment_name: "text-classification-pipeline"
+  tracking_uri: "mlruns"
+
+serving:
+  host: "0.0.0.0"
+  port: 8000
+  model_path: "models/distilbert_finetuned"
